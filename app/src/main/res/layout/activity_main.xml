@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F8F9FA"
+    android:id="@+id/mainRoot">
+
+
+    <!-- 2. 中间网页展示区（使用你原来的 webView ID） -->
+    <WebView
+        android:id="@+id/webView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+
+    <!-- 3. 底部按钮栏（完全对齐你原来的 btnSetPwd、btnRefresh、btnToggle ID） -->
+    <!-- 2. 底部悬浮胶囊栏（半透明白底 + 柔和投影 + 淡蓝药丸按钮） -->
+    <!-- 2. 左下角可折叠悬浮胶囊栏 -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/floatingBar"
+        android:layout_width="wrap_content"
+        android:layout_height="44dp"
+        android:layout_gravity="bottom|start"
+        android:layout_marginStart="14dp"
+        android:layout_marginBottom="16dp"
+        android:minWidth="0dp"
+        android:minHeight="0dp"
+        app:cardBackgroundColor="#F5FFFFFF"
+        app:cardCornerRadius="22dp"
+        app:cardElevation="6dp"
+        app:strokeColor="#E1F5FE"
+        app:strokeWidth="1dp">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="5dp">
+
+            <!-- 1. 左侧：纯圆形淡蓝折叠按钮（用系统矢量箭头，绝不挤压文字） -->
+            <ImageButton
+                android:id="@+id/btnCollapse"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:background="@drawable/bg_circle_blue"
+                android:contentDescription="折叠或展开"
+                android:padding="7dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_arrow_left"
+                app:tint="#FFFFFF" />
+
+            <!-- 2. 右侧：展开时显示的控制区（留足间距，清爽不拥挤） -->
+
+
+            <LinearLayout
+                android:id="@+id/layoutControls"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:layout_marginStart="8dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingEnd="4dp">
+
+                <!-- 端口微底徽章（点击改端口，一眼看出是可点击标签） -->
+                <TextView
+                    android:id="@+id/btnSetPord"
+                    android:layout_width="wrap_content"
+                    android:layout_height="28dp"
+                    android:layout_marginEnd="6dp"
+                    android:background="@drawable/bg_port_chip"
+                    android:fontFamily="sans-serif-medium"
+                    android:gravity="center"
+                    android:maxLines="1"
+                    android:paddingHorizontal="10dp"
+                    android:text="5244"
+                    android:textColor="#0277BD"
+                    android:textSize="12sp" />
+
+                <!-- 轻量级次要按钮：淡蓝底 + 深蓝字，不抢眼更高级 -->
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnSetPwd"
+                    style="@style/Widget.MaterialComponents.Button.UnelevatedButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="28dp"
+                    android:layout_marginEnd="5dp"
+                    android:fontFamily="sans-serif-medium"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:letterSpacing="0"
+                    android:minWidth="0dp"
+                    android:paddingHorizontal="10dp"
+                    android:text="设密码"
+                    android:textColor="#0277BD"
+                    android:textSize="12sp"
+                    app:backgroundTint="#F0F9FF"
+                    app:cornerRadius="14dp"
+                    app:strokeColor="#BAE6FD"
+                    app:strokeWidth="1dp" />
+
+                <!-- 新增：一键改配置按钮 -->
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnEditConfig"
+                    style="@style/Widget.MaterialComponents.Button.UnelevatedButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="28dp"
+                    android:layout_marginEnd="5dp"
+                    android:fontFamily="sans-serif-medium"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:letterSpacing="0"
+                    android:minWidth="0dp"
+                    android:paddingHorizontal="10dp"
+                    android:text="改配置"
+                    android:textColor="#0277BD"
+                    android:textSize="12sp"
+                    app:backgroundTint="#F0F9FF"
+                    app:cornerRadius="14dp"
+                    app:strokeColor="#BAE6FD"
+                    app:strokeWidth="1dp" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnRefresh"
+                    style="@style/Widget.MaterialComponents.Button.UnelevatedButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="28dp"
+                    android:layout_marginEnd="5dp"
+                    android:fontFamily="sans-serif-medium"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:letterSpacing="0"
+                    android:minWidth="0dp"
+                    android:paddingHorizontal="10dp"
+                    android:text="刷新"
+                    android:textColor="#0277BD"
+                    android:textSize="12sp"
+                    app:backgroundTint="#F0F9FF"
+                    app:cornerRadius="14dp"
+                    app:strokeColor="#BAE6FD"
+                    app:strokeWidth="1dp" />
+
+                <!-- 主操作按钮：柔和天蓝实心底，视觉主次分明 -->
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnToggle"
+                    style="@style/Widget.MaterialComponents.Button.UnelevatedButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="28dp"
+                    android:fontFamily="sans-serif-medium"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:letterSpacing="0"
+                    android:minWidth="0dp"
+                    android:paddingHorizontal="11dp"
+                    android:text="停止"
+                    android:textColor="#FFFFFF"
+                    android:textSize="12sp"
+                    app:backgroundTint="#38BDF8"
+                    app:cornerRadius="14dp" />
+            </LinearLayout>
+
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+</FrameLayout>
